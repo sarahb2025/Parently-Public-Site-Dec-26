@@ -341,24 +341,27 @@
  <p class="plan-chip" id="plan-chip" hidden style="display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:#eef0ff;color:#4f59d6;font-size:14px;font-weight:600"></p>
  <form class="wl-form biz-form" id="bwl" novalidate>
   <label class="sr-only" for="bwl-name">First name</label><input id="bwl-name" name="first_name" placeholder="First name" autocomplete="given-name" required>
+  <label class="sr-only" for="bwl-last">Last name</label><input id="bwl-last" name="last_name" placeholder="Last name" autocomplete="family-name" required>
   <label class="sr-only" for="bwl-email">Email</label><input id="bwl-email" name="email" type="email" placeholder="Work email" autocomplete="email" required>
   <label class="sr-only" for="bwl-phone">Mobile</label><input id="bwl-phone" name="phone" type="tel" placeholder="Mobile (optional)" autocomplete="tel">
   <label class="sr-only" for="bwl-biz">Business name</label><input id="bwl-biz" name="business_name" placeholder="Business name" autocomplete="organization" required>
-  <label class="sr-only" for="bwl-type">What you offer</label><select id="bwl-type" name="business_type"><option value="">What do you offer?</option><option>Classes and services</option><option>Products</option><option>Both</option></select>
-  <label class="sr-only" for="bwl-web">Website</label><input id="bwl-web" name="website" placeholder="Website (we’ll build your page from it)" autocomplete="url">
-  <label class="sr-only" for="bwl-pc">Postcode</label><input id="bwl-pc" name="postcode" placeholder="Postcode" inputmode="numeric" autocomplete="postal-code">
+  <label class="sr-only" for="bwl-fam">Families you serve</label><select id="bwl-fam" name="families_count"><option value="">Families you serve</option><option>Under 50</option><option>50 to 200</option><option>200 to 500</option><option>500+</option></select>
+  <label class="sr-only" for="bwl-web">Website, social or Google page</label><input id="bwl-web" class="bwl-full" name="website" placeholder="Website, Instagram, Facebook or Google Business link" autocomplete="url" required>
+  <label class="sr-only" for="bwl-pc">Postcode</label><input id="bwl-pc" name="postcode" placeholder="Postcode" autocomplete="postal-code">
+  <label class="sr-only" for="bwl-country">Country</label><select id="bwl-country" name="country"><option>Australia</option><option>New Zealand</option><option>United Kingdom</option><option>United States</option><option>Other</option></select>
   <input type="hidden" name="plan" id="f-plan"><input type="hidden" name="cta" id="f-src">
   <button class="btn primary" type="submit">Join the waitlist</button>
   <p class="wl-msg" id="bwl-msg" role="status"></p>
   <p class="wl-legal" style="font-size:13px;color:#6b7280;margin:8px 0 0;width:100%">By joining, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
  </form>
 </div></section>
-<style>#plan-chip[hidden]{display:none!important}.biz-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:0 auto;text-align:left}.biz-form select{font:inherit;padding:14px 16px;border-radius:12px;border:1px solid #d9dce6;background:#fff;color:#374151}.biz-form button,.biz-form .wl-msg,.biz-form .wl-legal{grid-column:1/-1}@media(max-width:600px){.biz-form{grid-template-columns:1fr}}</style>
+<style>#plan-chip[hidden]{display:none!important}.biz-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:0 auto;text-align:left}.biz-form select{font:inherit;padding:14px 16px;border-radius:12px;border:1px solid #d9dce6;background:#fff;color:#374151}.biz-form button,.biz-form .wl-msg,.biz-form .wl-legal,.biz-form .bwl-full{grid-column:1/-1}@media(max-width:600px){.biz-form{grid-template-columns:1fr}}</style>
 <script>(()=>{const f=document.getElementById('bwl'),m=document.getElementById('bwl-msg');
 // Waitlist goes to GHL: workflow "Parently | Waitlist inbound webhook (website)"
 const HOOK='https://services.leadconnectorhq.com/hooks/0G1q3az6pgxch6abG2iE/webhook-trigger/94350aa8-36d3-4238-bc03-d5734486cb20';
 f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
- if(!d.first_name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.business_name.trim()){m.textContent='Add your first name, a valid email and your business name.';return;}
+ if(!d.first_name.trim()||!d.last_name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.business_name.trim()){m.textContent='Add your name, a valid email and your business name.';return;}
+ if(d.website.trim().length<4){m.textContent='Add your website, or a social or Google Business link so we can build your page.';return;}
  d.form='business';d.source='business-page';
  try{await fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.querySelectorAll('input,select,button').forEach(x=>x.hidden=true);m.textContent='You’re on the list. We’ll be in touch before launch.';}
  catch(_){m.textContent='Something went wrong. Please try again.';}
