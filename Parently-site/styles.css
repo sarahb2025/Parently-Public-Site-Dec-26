@@ -822,3 +822,16 @@ footer a{color:#fff}
 .tr-fl{border:1px solid #e6e5f3}
 .tr-fl{display:none!important}
 .demo-nav{display:none!important}
+/* Mobile fixes: header fit and Before chips (Dec 2026) */
+@media (max-width:399px){
+ .nav .wrap{padding-left:16px;padding-right:16px;gap:6px}
+ .nav .wrap>a:first-of-type img,.nav img{width:84px;height:auto}
+ .aud{margin-left:6px;padding:2px}
+ .aud a{padding:4px 8px;font-size:11.5px}
+ .nav .hp-fab,.nav .hp-fab .hp-star,.pmenu-btn{width:32px;height:32px}
+}
+@media (max-width:480px){
+ .tools{grid-template-columns:minmax(0,1fr)}
+ .tool{min-width:0;overflow-wrap:anywhere}
+ .m-before{padding:24px 16px}
+}
