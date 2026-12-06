@@ -142,4 +142,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pn.hidden){set(fal
 <script>(()=>{const hp=document.getElementById('hp');if(!hp)return;const home=hp.parentNode,next=hp.nextSibling;const mq=matchMedia('(min-width:1320px)');
 const place=()=>{if(mq.matches){if(hp.parentNode!==document.body){document.body.appendChild(hp);hp.classList.add('hp-float')}}else if(hp.parentNode!==home){home.insertBefore(hp,next);hp.classList.remove('hp-float')}};
 place();mq.addEventListener('change',place);})();</script>
+<script src="hp-extra.js" defer></script>
 </body></html>
