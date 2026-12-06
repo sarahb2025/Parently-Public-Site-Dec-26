@@ -1,8 +1,14 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/business", "destination": "/#claim", "permanent": false },
-    { "source": "/business/:path*", "destination": "/#claim", "permanent": false }
+    { "source": "/", "destination": "/business", "permanent": false },
+    { "source": "/index", "destination": "/business", "permanent": true },
+    { "source": "/families", "destination": "/parents", "permanent": true },
+    { "source": "/business/:path+", "destination": "/business", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/business", "destination": "/index.html" },
+    { "source": "/parents", "destination": "/families.html" }
   ],
   "headers": [
     {
