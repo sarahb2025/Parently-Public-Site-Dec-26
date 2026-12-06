@@ -87,13 +87,25 @@
  <p>Do everything in here, or just keep it as your family brain. We’ll push everything where it needs to go and keep you on track.</p>
  <p>Parently is free for parents and launching in early 2027 on iPhone, Android and the web. Join the waitlist and we’ll let you know as soon as you can start managing the overwhelm.</p>
  <form class="wl-form" id="pwl" novalidate>
-  <label class="sr-only" for="pwl-name">First name</label><input id="pwl-name" name="first_name" placeholder="First name" autocomplete="given-name" required>
-  <label class="sr-only" for="pwl-email">Email</label><input id="pwl-email" name="email" type="email" placeholder="Email" autocomplete="email" required>
-  <label class="sr-only" for="pwl-pc">Postcode</label><input id="pwl-pc" name="postcode" placeholder="Postcode" inputmode="numeric" autocomplete="postal-code">
+  <label class="fld"><span>First name</span><input id="pwl-name" name="first_name" autocomplete="given-name" required></label>
+  <label class="fld"><span>Email</span><input id="pwl-email" name="email" type="email" autocomplete="email" required></label>
+  <label class="fld full"><span>Postcode <em>(optional)</em></span><input id="pwl-pc" name="postcode" inputmode="numeric" autocomplete="postal-code"></label>
   <button class="btn primary" type="submit">Join the waitlist</button>
   <p class="wl-msg" id="pwl-msg" role="status"></p>
-  <p class="wl-legal" style="font-size:13px;color:#6b7280;margin:8px 0 0;width:100%">By joining, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+  <p class="wl-legal">By joining, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
  </form>
+<style>#pwl{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;max-width:480px;margin:28px auto 0;padding:28px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgb(0 0 0/.04),0 10px 30px -12px rgb(30 20 60/.15);text-align:left}
+#pwl .fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#1a1a2e;margin:0}
+#pwl .fld em{font-style:normal;font-weight:400;color:#7c7d86}
+#pwl .fld input{width:100%;min-height:48px;margin:0;padding:0 14px;border:1.5px solid #e2e3ef;border-radius:12px;background:#fff;font:15px 'Poppins',sans-serif;color:#1a1a2e;flex:none}
+#pwl .fld input:focus{outline:0;border-color:#4f59d6;box-shadow:0 0 0 3px #e0e2fb}
+#pwl .full,#pwl button,#pwl .wl-msg,#pwl .wl-legal{grid-column:1/-1}
+#pwl button{width:100%;min-height:52px;padding:0 24px;margin-top:6px;font-size:16px}
+#pwl .wl-msg{margin:0;font-size:14px;color:#4a4b57}
+#pwl .wl-msg:empty{display:none}
+#pwl .wl-legal{margin:0;font-size:13px;color:#6b7280;text-align:center}
+#pwl [hidden]{display:none!important}
+@media(max-width:600px){#pwl{grid-template-columns:1fr;padding:20px;gap:14px}}</style>
  <p class="fam-biz">Run a class, club or kids’ shop? <a href="index.html">See Parently Business</a></p>
 </div></section>
 <script>(()=>{const f=document.getElementById('pwl'),m=document.getElementById('pwl-msg');
@@ -102,7 +114,7 @@ const HOOK='https://services.leadconnectorhq.com/hooks/0G1q3az6pgxch6abG2iE/webh
 f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
  if(!d.first_name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)){m.textContent='Add your first name and a valid email.';return;}
  d.form='parent';d.source='parents-page';
- try{await fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.querySelectorAll('input,button').forEach(x=>x.hidden=true);m.textContent='You’re on the list. We’ll be in touch before launch.';}
+ try{await fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.querySelectorAll('.fld,button,.wl-legal').forEach(x=>x.hidden=true);m.textContent='You’re on the list. We’ll be in touch before launch.';}
  catch(_){m.textContent='Something went wrong. Please try again.';}
 });})();</script>
 <footer class="sfoot"><div class="wrap">
