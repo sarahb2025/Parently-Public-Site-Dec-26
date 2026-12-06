@@ -5,7 +5,7 @@ const HOOK='https://services.leadconnectorhq.com/hooks/0G1q3az6pgxch6abG2iE/webh
 const r=document.getElementById('hp');if(!r)return;
 const BIZ=!!document.getElementById('bwl');
 const ORIGIN=location.origin.startsWith('http')?location.origin:'https://parently.ai';
-const URL_PARENTS=ORIGIN+'/families.html#join',URL_BIZ=ORIGIN+'/index.html#claim';
+const URL_PARENTS=ORIGIN+'/parents#join',URL_BIZ=ORIGIN+'/business#claim';
 const SHARE={
  parents:{title:'Parently for parents',text:'Parently brings school emails, group chats, invites and the family calendar into one place. It’s free for parents. Join the waitlist:',url:URL_PARENTS},
  biz:{title:'Parently Business',text:'Parently Business puts your page, bookings, payments and parent messages in one place, and connects you with local families. Join the waitlist:',url:URL_BIZ}
@@ -15,7 +15,7 @@ const SHARE={
 const A_BIZ=[
  ['How is it different?','Most businesses juggle WhatsApp groups, Messenger, email, spreadsheets and a booking app. Parently puts your page, bookings, payments and parent messages in one place, and it connects you with parents already using Parently, so new families can find you.',['different','difference','compare','versus','vs']],
  ['Why is it better?','One login instead of five apps, one inbox for every parent, payments that chase themselves, and a free page that local parents can find. Less admin for you, and an easier experience for your families.',['better','why should','worth it','benefit','benefits']],
- ['Who is it for?','Any business, club or organisation families rely on: swim schools, coaches, tutors, dance studios, sports clubs, camps, kids’ shops and early learning. One location or several.',['who is it for','who is parently for','for me','suit','type of business','is it for']],
+ ['Who is it for?','Built first for kids’ coaches, academies and clubs: tennis, swim, soccer, dance, martial arts, music and camps. Solo or with a team, one location or several.',['who is it for','who is parently for','for me','suit','type of business','is it for']],
  ['What can it do?','Your business page, classes and bookings, attendance, payments and invoices, one inbox for parent messages, team access and a shop. Hey Parently, the built-in assistant, drafts updates and keeps you on track. Nothing sends until you approve it.',['what can','what does it do','features','feature','what is parently']],
  ['What does it cost?','Your business page is free. Paid plans are $25, $49 and $99 a month. Payments through Parently have a fee of 5%, 3% or 1% based on what you bill each month (1% once you bill $5,000+). Your payment provider’s own fees still apply.',['cost','costs','price','pricing','fee','fees','how much','free','plans']],
  ['Is there a commitment?','No. Joining the waitlist is free and doesn’t commit you to anything. Your business page stays free, you only choose a paid plan if and when you want payments or bookings, and you can cancel a paid plan any time.',['commit','commitment','contract','lock','cancel','tie']],
