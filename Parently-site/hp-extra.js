@@ -81,8 +81,8 @@ const shareActs=()=>BIZ?[['Share with your families',()=>share('parents')],['Sha
 let lastQ='';
 const msgForm=()=>{const p=add('Leave your details and the team will reply by email.','bot');const f=document.createElement('form');f.className='hp-mf';f.noValidate=true;
  f.innerHTML='<input name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name"><input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email"><textarea name="message" placeholder="Your message" aria-label="Your message"></textarea><p class="hp-err" hidden></p><button type="submit">Send to the team</button>';
- f.message.value=lastQ;p.appendChild(f);log.scrollTop=log.scrollHeight;f.first_name.focus();
- f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const er=f.querySelector('.hp-err');
+ f.message.value=lastQ;const tr=addTrap(f);p.appendChild(f);log.scrollTop=log.scrollHeight;f.first_name.focus();
+ f.addEventListener('submit',async e=>{e.preventDefault();if(tr&&tr.value){f.remove();add('Thanks, your message is with the team.','bot');return;}const d=Object.fromEntries(new FormData(f));const er=f.querySelector('.hp-err');
   if(!d.first_name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message.trim()){er.hidden=false;er.textContent='Add your name, a valid email and a message.';return;}
   d.form='question';d.source=BIZ?'business-page':'parents-page';d.page=location.pathname;
   f.querySelector('button').disabled=true;
@@ -113,6 +113,11 @@ r.querySelector('.hp-form').addEventListener('submit',e=>{const q=inp.value.trim
 /* when the original assistant doesn't know, offer to message the team */
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1||!n.classList.contains('bot')||n.dataset.mine||n.dataset.done)return;n.dataset.done=1;if(/not sure about that one/i.test(n.textContent)){n.textContent='I’m not sure about that one yet. Send it to the team and we’ll reply by email.';acts(n,[['Message the team',msgForm]]);}else{const b=document.createElement('button');b.type='button';b.className='hp-more';b.textContent='Not what you asked? Message the team';b.onclick=msgForm;n.appendChild(b);}}))).observe(log,{childList:true});
 
+/* spam trap: a hidden field people never see; bots fill it in and get a fake success */
+const trapCss=document.createElement('style');trapCss.textContent='.hp-trap{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}';document.head.appendChild(trapCss);
+const addTrap=f=>{if(!f||f.querySelector('.hp-trap'))return null;const i=document.createElement('input');i.className='hp-trap';i.type='text';i.tabIndex=-1;i.autocomplete='off';i.setAttribute('aria-hidden','true');i.placeholder='Company website';f.appendChild(i);return i;};
+['bwl','pwl'].forEach(id=>{const f=document.getElementById(id);const i=addTrap(f);if(!i)return;
+ f.addEventListener('submit',e=>{if(i.value){e.preventDefault();e.stopImmediatePropagation();f.querySelectorAll('.fld,button,.wl-legal').forEach(x=>x.hidden=true);const m=f.querySelector('.wl-msg');if(m)m.textContent='You’re on the list. We’ll be in touch before launch.';}},true);});
 /* share CTA under the waitlist */
 const wl=document.getElementById(BIZ?'bwl':'pwl');
 if(wl){const d=document.createElement('div');d.className='hp-share';const s=document.createElement('span');s.textContent=BIZ?'Know someone who’d use Parently?':'Help us bring your family’s businesses on board.';d.appendChild(s);
