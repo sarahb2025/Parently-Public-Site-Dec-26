@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://parently.ai/#org","name":"Parently","url":"https://parently.ai","logo":"https://parently.ai/logo.png","address":{"@type":"PostalAddress","addressLocality":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},"description":"Parently is a platform for the parent economy: the businesses, communities and organisations families rely on."},
+ {"@type":"Organization","@id":"https://parently.ai/#org","name":"Parently","url":"https://parently.ai","logo":"https://parently.ai/img/logo.png","address":{"@type":"PostalAddress","addressLocality":"Melbourne","addressRegion":"VIC","addressCountry":"AU"},"description":"Parently is a platform for the parent economy: the businesses, communities and organisations families rely on."},
  {"@type":"SoftwareApplication","name":"Parently Business","applicationCategory":"BusinessApplication","operatingSystem":"Web, iOS, Android","url":"https://parently.ai/","publisher":{"@id":"https://parently.ai/#org"},"description":"Business software for kids' coaches, academies and clubs: tennis, swim, soccer, dance, martial arts, music and camps. Classes, bookings, attendance, payments, invoices, parent messaging, team access, reporting and an AI assistant, plus a free business page parents can find in the Parently app.","featureList":["Free business page","Class and term management","Bookings","Attendance","Ticketing","Shop and orders","Invoices and payment plans","Stripe, Square and PayPal","Calendar sync","One inbox for parent messages","Business wall","Team and coach access","Multi-location","Reporting","Hey Parently AI assistant"],"offers":[{"@type":"Offer","name":"Free","price":"0"},{"@type":"Offer","name":"Starter","price":"25"},{"@type":"Offer","name":"Grow","price":"49"},{"@type":"Offer","name":"Pro","price":"99"}]},
  {"@type":"WebPage","url":"https://parently.ai/","name":"Parently Business","dateModified":"2026-11-23","inLanguage":"en-AU"}
 ]}
@@ -74,12 +74,15 @@
   }
  ]
 }</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 </head>
 <body>
 <nav class="nav" aria-label="Main"><div class="wrap">
  <a href="#top"><img src="img/logo.png" alt="Parently" width="130" height="26"></a>
  <div class="aud" role="group" aria-label="Choose a site"><a href="/parents">Parents</a><a href="/business" class=on aria-current=page>Business</a></div>
- <ul><li><a href="#showcase">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="faq.html">FAQs</a></li></ul>
+ <ul><li><a href="#showcase">Features</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="/faq">FAQs</a></li></ul>
  <a class="nav-cta" href="#claim">Get started</a>
 <div class="hp" id="hp">
  <button type="button" class="hp-fab" aria-expanded="false" aria-controls="hp-panel" aria-label="Ask Hey Parently"><span class="hp-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M17.5 14l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span></button>
@@ -354,7 +357,7 @@
   <input type="hidden" name="plan" id="f-plan"><input type="hidden" name="cta" id="f-src">
   <button class="btn primary" type="submit">Join the waitlist</button>
   <p class="wl-msg" id="bwl-msg" role="status"></p>
-  <p class="wl-legal">By joining, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+  <p class="wl-legal">By joining, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
  </form>
 </div></section>
 <style>#plan-chip[hidden]{display:none!important}
@@ -392,7 +395,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntr
 <details><summary>When does Parently Business launch?</summary><p>Parently Business opens to businesses early in 2027. You can claim your page and join the waitlist now, and we will let you know as soon as it is ready.</p></details>
 <details><summary>How does Parently handle group chats?</summary><p>Class and group chats live inside Parently, next to your one-to-one messages and business wall, so nothing is scattered across apps. Message a whole class at once, see who’s read it, and keep your personal number private.</p></details>
  </div>
- <p class="center"><a class="btn ghost" href="faq.html">All FAQs</a></p>
+ <p class="center"><a class="btn ghost" href="/faq">All FAQs</a></p>
 </div></section>
 
 <section class="band white" style="padding-top:0"><div class="wrap">
@@ -404,9 +407,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntr
 <footer class="sfoot"><div class="wrap">
  <div class="sf-grid">
   <div class="sf-brand"><img src="img/logo.png" alt="Parently" width="130" height="26" style="filter:brightness(0) invert(1)"><p>For the businesses families rely on.</p></div>
-  <div><h4>Parently</h4><ul><li><a href="/parents">For parents</a></li><li><a href="/business">For businesses</a></li><li><a href="/business#pricing">Pricing</a></li><li><a href="faq.html">FAQs</a></li></ul></div>
+  <div><h4>Parently</h4><ul><li><a href="/parents">For parents</a></li><li><a href="/business">For businesses</a></li><li><a href="/business#pricing">Pricing</a></li><li><a href="/faq">FAQs</a></li></ul></div>
   <div><h4>Get started</h4><ul><li><a href="#claim">Business waitlist</a></li><li><a href="/parents#join">Parent waitlist</a></li><li><a href="mailto:hello@parently.ai?subject=Parently%20ambassador%20program">Ambassador program</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="mailto:hello@parently.ai">hello@parently.ai</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="mailto:hello@parently.ai">hello@parently.ai</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
  </div>
  <div class="sf-base"><span>© 2026 Parently™. All rights reserved.</span><span>Launching early 2027 on iPhone, Android and the web.</span></div>
 </div></footer>

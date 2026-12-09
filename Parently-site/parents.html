@@ -9,12 +9,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 </head>
 <body>
 <nav class="nav" aria-label="Main"><div class="wrap">
  <a href="#top"><img src="img/logo.png" alt="Parently" width="130" height="26"></a>
  <div class="aud" role="group" aria-label="Choose a site"><a href="/parents" class=on aria-current=page>Parents</a><a href="/business">Business</a></div>
- <ul><li><a href="#features">What you get</a></li><li><a href="#events">Events</a></li><li><a href="faq.html">FAQs</a></li></ul>
+ <ul><li><a href="#features">What you get</a></li><li><a href="#events">Events</a></li><li><a href="/faq">FAQs</a></li></ul>
  <a class="btn claim-btn" href="#join">Join the waitlist</a>
 <div class="hp" id="hp">
  <button type="button" class="hp-fab" aria-expanded="false" aria-controls="hp-panel" aria-label="Ask Hey Parently"><span class="hp-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.5l1.7 4.8 4.8 1.7-4.8 1.7L10 16.5l-1.7-4.8L3.5 10l4.8-1.7z"/><path d="M17.5 14l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span></button>
@@ -92,7 +95,7 @@
   <label class="fld full"><span>Postcode <em>(optional)</em></span><input id="pwl-pc" name="postcode" inputmode="numeric" autocomplete="postal-code"></label>
   <button class="btn primary" type="submit">Join the waitlist</button>
   <p class="wl-msg" id="pwl-msg" role="status"></p>
-  <p class="wl-legal">By joining, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+  <p class="wl-legal">By joining, you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
  </form>
 <style>#pwl{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px;max-width:480px;margin:28px auto 0;padding:28px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgb(0 0 0/.04),0 10px 30px -12px rgb(30 20 60/.15);text-align:left}
 #pwl .fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#1a1a2e;margin:0}
@@ -120,9 +123,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntr
 <footer class="sfoot"><div class="wrap">
  <div class="sf-grid">
   <div class="sf-brand"><img src="img/logo.png" alt="Parently" width="130" height="26" style="filter:brightness(0) invert(1)"><p>Cut through the chaos.</p></div>
-  <div><h4>Parently</h4><ul><li><a href="/parents">For parents</a></li><li><a href="/business">For businesses</a></li><li><a href="/business#pricing">Pricing</a></li><li><a href="faq.html">FAQs</a></li></ul></div>
+  <div><h4>Parently</h4><ul><li><a href="/parents">For parents</a></li><li><a href="/business">For businesses</a></li><li><a href="/business#pricing">Pricing</a></li><li><a href="/faq">FAQs</a></li></ul></div>
   <div><h4>Get started</h4><ul><li><a href="/business#claim">Business waitlist</a></li><li><a href="/parents#join">Parent waitlist</a></li><li><a href="mailto:hello@parently.ai?subject=Parently%20ambassador%20program">Ambassador program</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="mailto:hello@parently.ai">hello@parently.ai</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="mailto:hello@parently.ai">hello@parently.ai</a></li><li><a href="/terms">Terms</a></li><li><a href="/privacy">Privacy</a></li></ul></div>
  </div>
  <div class="sf-base"><span>© 2026 Parently™. All rights reserved.</span><span>Launching early 2027 on iPhone, Android and the web.</span></div>
 </div></footer>
