@@ -84,7 +84,7 @@ const msgForm=()=>{const p=add('Leave your details and the team will reply by em
  f.message.value=lastQ;const tr=addTrap(f);p.appendChild(f);log.scrollTop=log.scrollHeight;f.first_name.focus();
  f.addEventListener('submit',async e=>{e.preventDefault();if(tr&&tr.value){f.remove();add('Thanks, your message is with the team.','bot');return;}const d=Object.fromEntries(new FormData(f));const er=f.querySelector('.hp-err');
   if(!d.first_name.trim()||!/^\S+@\S+\.\S+$/.test(d.email)||!d.message.trim()){er.hidden=false;er.textContent='Add your name, a valid email and a message.';return;}
-  d.form='question';d.source=BIZ?'business-page':'parents-page';d.page=location.pathname;
+  d.form='general-enquiry';d.source=BIZ?'business-page':'parents-page';d.page=location.pathname;
   f.querySelector('button').disabled=true;
   try{await fetch(HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});f.remove();add('Thanks '+d.first_name.trim()+', your message is with the team. We’ll reply by email.','bot');}
   catch(_){er.hidden=false;er.textContent='Something went wrong. Please try again, or email hello@parently.ai.';f.querySelector('button').disabled=false;}
